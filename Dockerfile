@@ -1,9 +1,8 @@
 FROM ubuntu:24.04
 
-# Configuration
+# Configuration:
 ARG PROJECT_DIR="workspace"
 ARG DEV_UID=1000
-# ARG DEV_GID=1000
 
 # Base package dependancies
 RUN apt update && apt install -y --no-install-recommends \
@@ -38,7 +37,7 @@ RUN if getent passwd "$DEV_UID" >/dev/null; then \
         useradd --uid "${DEV_UID}" --create-home --shell /bin/bash dev; \
     fi
 
-RUN mkdir -p /workspace && chown ${DEV_UID}:${DEV_UID} /${PROJECT_DIR}
+RUN mkdir -p /${PROJECT_DIR} && chown ${DEV_UID}:${DEV_UID} /${PROJECT_DIR}
 
 USER ${DEV_UID}
 
